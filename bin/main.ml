@@ -11,6 +11,9 @@ let () =
     | 1 ->
       let input = Util.read_input 1 in
       Printf.printf "part 1: %s\npart 2: %s\n" (Day01.part1 input) (Day01.part2 input)
+    | 2 ->
+      let input = Util.read_input 2 in
+      Printf.printf "part 1: %s\npart 2: %s\n" (Day02.part1 input) (Day02.part2 input)
     | _ -> Printf.printf "day %02d: not implemented yet\n" day
   )
   | _ -> usage ()
