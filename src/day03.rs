@@ -68,12 +68,42 @@ pub fn squares(input: &str) -> Vec<Square> {
     found
 }
 
+pub fn rotated_squares(input: &str) -> u64 {
+    let pts = hashes(input);
+    let point_set: HashSet<Coord> = pts.iter().copied().collect();
+
+    let mut seen: HashSet<[Coord; 4]> = HashSet::new();
+    let mut found: u64 = 0;
+    for &(x1, y1) in &pts {
+        for &(x2, y2) in &pts {
+            if x1 == x2 && y1 == y2 {
+                continue;
+            }
+            let diff_x = x2 - x1;
+            let diff_y = y2 - y1;
+
+            for (rot_x, rot_y) in [(-diff_y, diff_x), (diff_y, -diff_x)] {
+                let p3 = (x1 + rot_x, y1 + rot_y);
+                let p4 = (x2 + rot_x, y2 + rot_y);
+                if point_set.contains(&p3) && point_set.contains(&p4) {
+                    let mut verts = [(x1, y1), (x2, y2), p3, p4];
+                    verts.sort();
+                    if seen.insert(verts) {
+                        found += 1;
+                    }
+                }
+            }
+        }
+    }
+    found
+}
+
 pub fn part1(input: &str) -> String {
     squares(input).len().to_string()
 }
 
-pub fn part2(_input: &str) -> String {
-    "not implemented".to_string()
+pub fn part2(input: &str) -> String {
+    rotated_squares(input).to_string()
 }
 
 #[cfg(test)]
@@ -81,14 +111,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn finds_all_squares() {
-        let input = "###\n###\n###\n";
+    fn test1_1() {
+        let input = "#.#.#\n.....\n#.#.#\n.....\n#.#.#";
         assert_eq!(part1(input), "5");
     }
 
     #[test]
-    fn no_squares_without_corners() {
-        let input = "#..\n.#.\n..#\n";
-        assert_eq!(part1(input), "0");
+    fn test1_2() {
+        let input = "#####\n#####\n#####\n#####\n#####";
+        assert_eq!(part1(input), "30");
+    }
+    #[test]
+    fn test2_1() {
+        let input = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
+        assert_eq!(part2(input), "5");
+    }
+
+    #[test]
+    fn test2_2() {
+        let input = "#######\n#######\n#######\n#######\n#######\n#######\n#######";
+        assert_eq!(part2(input), "196");
     }
 }
