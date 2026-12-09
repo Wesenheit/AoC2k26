@@ -1,3 +1,0 @@
-(executable
- (name main)
- (libraries aoc2k26))

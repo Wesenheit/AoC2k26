@@ -1,0 +1,11 @@
+[package]
+name = "aoc2k26"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# Keep the binary name `main`, as in the original dune project.
+[[bin]]
+name = "main"
+path = "src/main.rs"

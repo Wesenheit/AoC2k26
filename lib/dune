@@ -1,3 +1,0 @@
-(library
- (name aoc2k26)
- (wrapped false))
