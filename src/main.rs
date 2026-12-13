@@ -2,6 +2,7 @@ mod day01;
 mod day02;
 mod day03;
 mod day04;
+mod day06;
 mod util;
 
 use std::process::ExitCode;
@@ -30,6 +31,7 @@ fn main() -> ExitCode {
         2 => (day02::part1, day02::part2),
         3 => (day03::part1, day03::part2),
         4 => (day04::part1, day04::part2),
+        6 => (day06::part1, day06::part2),
         _ => {
             println!("day {day:02}: not implemented yet");
             return ExitCode::SUCCESS;
