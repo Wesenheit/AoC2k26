@@ -98,12 +98,12 @@ pub fn rotated_squares(input: &str) -> u64 {
     found
 }
 
-pub fn part1(input: &str) -> String {
-    squares(input).len().to_string()
+pub fn part1(input: &str) -> Option<i64> {
+    Some(squares(input).len() as i64)
 }
 
-pub fn part2(input: &str) -> String {
-    rotated_squares(input).to_string()
+pub fn part2(input: &str) -> Option<i64> {
+    Some(rotated_squares(input) as i64)
 }
 
 #[cfg(test)]
@@ -113,23 +113,23 @@ mod tests {
     #[test]
     fn test1_1() {
         let input = "#.#.#\n.....\n#.#.#\n.....\n#.#.#";
-        assert_eq!(part1(input), "5");
+        assert_eq!(part1(input).unwrap(), 5);
     }
 
     #[test]
     fn test1_2() {
         let input = "#####\n#####\n#####\n#####\n#####";
-        assert_eq!(part1(input), "30");
+        assert_eq!(part1(input).unwrap(), 30);
     }
     #[test]
     fn test2_1() {
         let input = "#.###\n.##.#\n##.##\n.#.#.\n.##.#";
-        assert_eq!(part2(input), "5");
+        assert_eq!(part2(input).unwrap(), 5);
     }
 
     #[test]
     fn test2_2() {
         let input = "#######\n#######\n#######\n#######\n#######\n#######\n#######";
-        assert_eq!(part2(input), "196");
+        assert_eq!(part2(input).unwrap(), 196);
     }
 }

@@ -26,7 +26,7 @@ impl Color {
     }
 }
 
-pub fn part1(input: &str) -> String {
+pub fn part1(input: &str) -> Option<i64> {
     let input = input.trim();
     let mut pos = 0usize;
     let mut sum = 0i64;
@@ -42,11 +42,11 @@ pub fn part1(input: &str) -> String {
         sum += diff as i64;
         pos = to_look;
     }
-    sum.to_string()
+    Some(sum)
 }
 
-pub fn part2(input: &str) -> String {
-    input.to_string()
+pub fn part2(_input: &str) -> Option<i64> {
+    None
 }
 
 #[cfg(test)]
@@ -55,11 +55,6 @@ mod tests {
 
     #[test]
     fn rotates_forward_around_the_ring() {
-        assert_eq!(part1("rggro\n"), (6 + 3 + 6 + 3 + 1).to_string());
-    }
-
-    #[test]
-    fn part2_is_identity() {
-        assert_eq!(part2("rgv"), "rgv");
+        assert_eq!(part1("rggro\n").unwrap(), 6 + 3 + 6 + 3 + 1);
     }
 }
